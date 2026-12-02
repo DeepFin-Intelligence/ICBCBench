@@ -39,21 +39,33 @@ evaluation_toolkit/
 │   │   ├── stat.py
 │   │   ├── authority.py
 │   │   ├── time_decay.py
-│   │   └── utils.py
-│   └── scoring/                        # Final score aggregation
-│       └── compute_final_score.py      # Merge ExpertCriteria + FACT into final leaderboard
+│   │   ├── utils.py
+│   │   └── authority_config.json       # Source-authority tiers
+│   ├── scoring/                        # Final score aggregation
+│   │   ├── compute_final_score.py      # Merge ExpertCriteria + FACT into final leaderboard
+│   │   └── provenance.py               # Task-set / report fingerprints
+│   ├── prompts.py                      # Prompt templates
+│   └── runtime.py                      # Shared validation and persistence helpers
 ├── DR_clients/                     # Deep Research model clients
+├── cli.py                          # Unified `check` / `demo` / `run` / `score` commands
+├── generation.py                   # Custom endpoint and agent generation backends
+├── dataset_loading.py              # Local JSON and Hugging Face dataset loading
+├── result_import.py                # Import externally produced answers and reports
+├── offline_demo.py                 # Synthetic offline demo
 ├── model_clients.py                # API client collection
 └── utils.py                        # JSON / PDF utilities
+data/                               # Public tasks, licenses, and source provenance
+docs/                               # Reproducibility and custom-model guides
+examples/                           # Example agent adapter and result-import files
+tests/                              # Offline regression tests
 ```
 
 ## Installation
 
-Use **Python 3.12** (verified locally with 3.12.13) and an isolated environment.
-The commands below select the `Zhiwei` release branch:
+Use **Python 3.12** (verified locally with 3.12.13) and an isolated environment:
 
 ```bash
-git clone --branch Zhiwei https://github.com/DeepFin-Intelligence/ICBCBench.git
+git clone https://github.com/DeepFin-Intelligence/ICBCBench.git
 cd ICBCBench
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -217,7 +229,7 @@ at commit `c1cbb5ed75daf6225035dbd89737aef1da86557f` (updated 2026-09-14).
 This revision replaces question 25's two bundled image attachments with official
 source URLs and page locators; it does not change the reference answer.
 `data/huggingface_version.json` records the upstream source and the files in
-the GitHub `Zhiwei` branch. Updating this GitHub branch does not update the
+the GitHub `main` branch. Updating this GitHub branch does not update the
 remote Hugging Face dataset; its URL-reference revision remains unpublished.
 
 Use `--local_dataset` with the bundled JSON files to evaluate this revision. For a multimodal model, the toolkit retrieves each linked source PDF

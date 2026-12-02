@@ -27,6 +27,6 @@ URLs and page locators are listed in [THIRD_PARTY_SOURCES.md](THIRD_PARTY_SOURCE
 Runtime retrieval and rendering are not included in the dataset's redistribution
 permission.
 
-This statement applies to the task files in the GitHub `Zhiwei` branch.
+This statement applies to the task files in the GitHub `main` branch.
 Updating that branch does not update the remote Hugging Face dataset, whose
 URL-reference revision remains unpublished.
