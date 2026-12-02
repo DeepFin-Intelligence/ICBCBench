@@ -170,7 +170,8 @@ class HFDatasetTests(unittest.TestCase):
         version = json.loads((ROOT / "data/huggingface_version.json").read_text())
         self.assertEqual(version['source_revision'], 'c1cbb5ed75daf6225035dbd89737aef1da86557f')
         self.assertEqual(version['release_id'], self.snapshot.name)
-        self.assertEqual(version['status'], 'github_branch_hf_unpublished')
+        self.assertEqual(version['status'], 'hf_published')
+        self.assertEqual(version['published_revision'], '9e2ea80578357ffb0029047bf21f0af95a981f0d')
         self.assertNotIn('revision', version)
         self.assertEqual({item['path'] for item in version['files']}, {
             'data/objective_questions_public_80.json', 'data/subjective_questions_public_40.json',

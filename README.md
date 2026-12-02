@@ -211,7 +211,7 @@ The data license does not grant rights to redistribute third-party reports,
 charts, images, trademarks, or other source material.
 
 The two figures referenced by objective question **25** are now represented by
-official BNP Paribas PDF URLs and page locators. The prepared release contains
+official BNP Paribas PDF URLs and page locators. The release contains
 these references rather than copies of the third-party images or PDFs. Source
 attribution and the publisher's terms are recorded in
 [third-party sources](data/THIRD_PARTY_SOURCES.md).
@@ -223,16 +223,17 @@ Default data files are expected under the project root:
 - Objective questions: `data/objective_questions_public_80.json`
 - Subjective questions: `data/subjective_questions_public_40.json`
 
-The bundled JSON files are a URL-reference revision of the public
-[Hugging Face dataset](https://huggingface.co/datasets/DeepFin-Intelligence/ICBCBench/tree/c1cbb5ed75daf6225035dbd89737aef1da86557f)
-at commit `c1cbb5ed75daf6225035dbd89737aef1da86557f` (updated 2026-09-14).
-This revision replaces question 25's two bundled image attachments with official
+The bundled JSON files are the URL-reference revision of the public
+[Hugging Face dataset](https://huggingface.co/datasets/DeepFin-Intelligence/ICBCBench/tree/9e2ea80578357ffb0029047bf21f0af95a981f0d),
+published there as commit `9e2ea80578357ffb0029047bf21f0af95a981f0d` (2026-12-02).
+Compared with the earlier commit `c1cbb5ed75daf6225035dbd89737aef1da86557f`
+(2026-09-14), it replaces question 25's two bundled image attachments with official
 source URLs and page locators; it does not change the reference answer.
-`data/huggingface_version.json` records the upstream source and the files in
-the GitHub `main` branch. Updating this GitHub branch does not update the
-remote Hugging Face dataset; its URL-reference revision remains unpublished.
+`data/huggingface_version.json` records both revisions and the files in
+the GitHub `main` branch.
 
-Use `--local_dataset` with the bundled JSON files to evaluate this revision. For a multimodal model, the toolkit retrieves each linked source PDF
+Use `--local_dataset` with the bundled JSON files, or `--dataset` as described
+below, to evaluate this revision. For a multimodal model, the toolkit retrieves each linked source PDF
 and renders the designated page in memory for the request, without writing
 third-party PDFs or page images to a disk cache. For a text-only model, the task
 provides the source URLs and page descriptions. Source retrieval and rendering
@@ -247,9 +248,10 @@ Prediction, judging, and report generation also accept
 The objective entry points select `objective_questions`; report generation
 selects `subjective_questions`. Both use the published `train` split.
 Questions and any attachments in the selected remote revision are downloaded
-from the same resolved HF snapshot. The following examples pin the historical
-upstream revision, which still uses its original attachment format; they do not
-select this branch's URL-reference revision:
+from the same resolved HF snapshot. Without `--dataset_revision`, the latest
+published revision (the URL-reference revision) is used. The following examples
+instead pin the historical revision, which still uses the original screenshot
+attachments:
 
 ```bash
 python evaluation_toolkit/objective_eval/predict.py \

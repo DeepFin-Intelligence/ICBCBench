@@ -5,7 +5,9 @@
   "source_synced_on": "2026-10-08",
   "prepared_on": "2026-10-13",
   "release_id": "url-references-2026-10-13",
-  "status": "github_branch_hf_unpublished",
+  "status": "hf_published",
+  "published_revision": "9e2ea80578357ffb0029047bf21f0af95a981f0d",
+  "published_on": "2026-12-02",
   "configs": {
     "objective_questions": {
       "split": "train",
@@ -46,8 +48,8 @@
   "files": [
     {
       "path": "data/DATA_LICENSE.md",
-      "size": 1733,
-      "sha256": "fb096680de4d0bff7b510f22ba81d49117cbe03b3af5c447ed16f5cb3efc0267"
+      "size": 1711,
+      "sha256": "9524edc3e53ebd72f61dfb93ddf10df9652c4778fc090e58560288fa165e21a8"
     },
     {
       "path": "data/LICENSE",

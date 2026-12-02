@@ -6,8 +6,8 @@ The bundled release contains 80 objective and 40 subjective tasks, equally split
 between English and Chinese. No private hold-out tasks or private model outputs
 are required by the public pipeline. The source dataset revision, current file
 hashes and URL attachment provenance are in `data/huggingface_version.json`.
-The URL-reference revision is available on GitHub branch `main`; it has not
-been published to the remote Hugging Face dataset.
+The URL-reference revision is available on GitHub branch `main` and in the
+Hugging Face dataset at commit `9e2ea80578357ffb0029047bf21f0af95a981f0d`.
 
 Use Python 3.12 and `requirements-lock.txt`. The unified `run` and `score` commands record
 Python/dependency versions, model and judge IDs, source dataset hashes, selected
