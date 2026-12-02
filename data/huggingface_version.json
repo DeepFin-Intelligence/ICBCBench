@@ -5,7 +5,9 @@
   "source_synced_on": "2026-10-08",
   "prepared_on": "2026-10-13",
   "release_id": "url-references-2026-10-13",
-  "status": "github_branch_hf_unpublished",
+  "status": "hf_published",
+  "published_revision": "9e2ea80578357ffb0029047bf21f0af95a981f0d",
+  "published_on": "2026-12-02",
   "configs": {
     "objective_questions": {
       "split": "train",
@@ -46,8 +48,8 @@
   "files": [
     {
       "path": "data/DATA_LICENSE.md",
-      "size": 1735,
-      "sha256": "1874ae7caeb84a417155176e6eaf5ccbb910b6367b23a34eac6b765400474b5a"
+      "size": 1711,
+      "sha256": "9524edc3e53ebd72f61dfb93ddf10df9652c4778fc090e58560288fa165e21a8"
     },
     {
       "path": "data/LICENSE",
@@ -87,5 +89,5 @@
     }
   ],
   "github_repository": "DeepFin-Intelligence/ICBCBench",
-  "git_branch": "Zhiwei"
+  "git_branch": "main"
 }
